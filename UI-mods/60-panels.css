@@ -33,3 +33,49 @@
 #browser #panels-container .panel.downloads .download-editor {
   background-color: transparent !important;
 }
+
+/* When Downloads is opened from the tab toolbar, remove its empty switcher. */
+#browser.tabs-left #panels-container.left.expanded:not(.button):has(#switch > .toolbar-panel:empty):has(.panel.downloads) #switch {
+  display: none;
+}
+
+#browser.tabs-left #panels-container.left.expanded:not(.button, .overlay):has(#switch > .toolbar-panel:empty):has(.panel.downloads) {
+  margin-inline-end: calc(-1 * var(--controlsWidth, 34px));
+}
+
+#browser.tabs-left #panels-container.left.expanded:not(.button, .overlay):has(#switch > .toolbar-panel:empty) .panel-group:has(.panel.downloads) {
+  flex: 0 0 calc(100% - var(--controlsWidth, 34px));
+}
+
+#browser.tabs-left #panels-container.left.expanded:not(.button, .overlay):has(#switch > .toolbar-panel:empty):has(.panel.downloads) > .SlideBar.SlideBar--FullHeight {
+  translate: calc(-1 * var(--controlsWidth, 34px));
+}
+
+#browser.tabs-left #panels-container.left.overlay.expanded:not(.button):has(#switch > .toolbar-panel:empty) .panel-group:has(.panel.downloads) {
+  left: 0 !important;
+}
+
+#browser.tabs-left #panels-container.left.overlay.expanded:not(.button):has(#switch > .toolbar-panel:empty):has(.panel.downloads) #panels > .SlideBar.SlideBar--FullHeight {
+  translate: calc(-1 * var(--controlsWidth, 34px));
+}
+
+/* Match the flat icon buttons on the adjacent tab toolbar. */
+#browser #panels-container .panel.downloads > header .toolbar-group,
+#browser #panels-container .panel.downloads .sortselector.sortselector-compact {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+}
+
+#browser #panels-container .panel.downloads > header .toolbar-group > .button-toolbar > button,
+#browser #panels-container .panel.downloads .sortselector.sortselector-compact :is(.sortselector-dropdown, .sortselector-button) {
+  background: transparent;
+  border: 0;
+  border-radius: var(--radius, 7px);
+  box-shadow: none;
+}
+
+#browser #panels-container .panel.downloads > header .toolbar-group > .button-toolbar > button:enabled:hover,
+#browser #panels-container .panel.downloads .sortselector.sortselector-compact :is(.sortselector-dropdown, .sortselector-button):enabled:hover {
+  background-color: var(--colorFgAlpha, #ffffff1a);
+}

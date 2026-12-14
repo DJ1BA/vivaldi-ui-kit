@@ -1,24 +1,58 @@
-html[data-vivaldi-galaxia-home] {
+html[data-vivaldi-galaxia] {
+  --galaxia-image: url("chrome-extension://__MSG_@@extension_id__/background.png");
   min-height: 100%;
-  background: #071724 url("chrome-extension://__MSG_@@extension_id__/background.png") center / cover no-repeat fixed !important;
+  background: #071724 var(--galaxia-image) center / cover no-repeat fixed !important;
 }
 
-html[data-vivaldi-galaxia-home] > body {
+html[data-vivaldi-galaxia] > body {
   min-height: 100vh;
   background: transparent !important;
 }
 
-html[data-vivaldi-galaxia-home] :is(.L3eUgb, .o3j99.c93Gbe, .uU7dJb, .fbar, footer) {
+html[data-vivaldi-galaxia="home"] :is(.L3eUgb, .o3j99.c93Gbe, .uU7dJb, .fbar, footer) {
   background-color: transparent !important;
   color: #e8f0fa;
 }
 
-html[data-vivaldi-galaxia-home] :is(.gb_A, .pHiOh, .uU7dJb) {
+html[data-vivaldi-galaxia="home"] :is(.gb_A, .pHiOh, .uU7dJb) {
   color: #e8f0fa !important;
 }
 
 @media (prefers-color-scheme: light) {
-  html[data-vivaldi-galaxia-home] .RNNXgb {
+  html[data-vivaldi-galaxia="home"] .RNNXgb {
     background-color: #f5f8fc;
+  }
+}
+
+/* One static tint over the wallpaper keeps dense results readable. */
+html[data-vivaldi-galaxia="results"] {
+  --galaxia-results-tint: #0a1623df;
+}
+
+html[data-vivaldi-galaxia="results"] > body {
+  background: var(--galaxia-results-tint) !important;
+}
+
+html[data-vivaldi-galaxia="results"] :is(#main, #cnt, #rcnt, #center_col, #rhs, #bottomads, #footcnt) {
+  background-color: transparent !important;
+}
+
+html[data-vivaldi-galaxia="results"] :is(#searchform, #appbar, #top_nav, #hdtb, #fbar) {
+  background-color: color-mix(in srgb, Canvas 82%, #184771) !important;
+}
+
+html[data-vivaldi-galaxia="results"] :is(#rso, #rhs, #result-stats, #footcnt) {
+  color: CanvasText;
+}
+
+/* Respect Google's light appearance as well as dark mode. */
+html[data-vivaldi-galaxia="results"] > body:has(meta[name="color-scheme"][content="light"]),
+html[data-vivaldi-galaxia="results"]:has(head meta[name="color-scheme"][content="light"]) {
+  --galaxia-results-tint: #f4f8fcdf;
+}
+
+@media (prefers-color-scheme: light) {
+  html[data-vivaldi-galaxia="results"]:not(:has(head meta[name="color-scheme"][content="dark"])) {
+    --galaxia-results-tint: #f4f8fcdf;
   }
 }
