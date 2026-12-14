@@ -1,18 +1,22 @@
 {
   "manifest_version": 3,
   "name": "Galaxia для Google",
-  "description": "Добавляет локальный фон на главную страницу и результаты Google.",
-  "version": "1.3.1",
+  "description": "Оформляет главную страницу Google и скрывает её нижнюю панель.",
+  "version": "1.4.0",
   "content_scripts": [
     {
       "matches": [
-        "https://www.google.com/*"
+        "https://www.google.com/",
+        "https://www.google.com/?*",
+        "https://www.google.com/webhp",
+        "https://www.google.com/webhp?*"
+      ],
+      "exclude_globs": [
+        "*?udm=50*",
+        "*&udm=50*"
       ],
       "css": [
         "home.css"
-      ],
-      "js": [
-        "home.js"
       ],
       "run_at": "document_start"
     }

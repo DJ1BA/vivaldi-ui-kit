@@ -1,224 +1,56 @@
-html[data-vivaldi-galaxia] {
-  --galaxia-image: url("chrome-extension://__MSG_@@extension_id__/background.png");
-  --galaxia-glass: light-dark(#f2f7fbe8, #142c42c7);
-  --galaxia-glass-hover: light-dark(#e2edf5ed, #223a51d9);
-  --galaxia-glass-edge: light-dark(#2b4a6540, #e1ecff3b);
-  --galaxia-focus: light-dark(#2b638d, #9ad0ff);
-  min-height: 100%;
-  background: #071724 var(--galaxia-image) center / cover no-repeat fixed !important;
-}
+/* The manifest limits this style to Google's home pages. */
+@media (forced-colors: none) {
+  html {
+    --galaxia-glass: light-dark(#f2f7fbe8, #142c42c7);
+    --galaxia-glass-hover: light-dark(#e2edf5ed, #223a51d9);
+    --galaxia-glass-edge: light-dark(#2b4a6540, #e1ecff3b);
+    --galaxia-focus: light-dark(#2b638d, #9ad0ff);
+    min-height: 100%;
+    background:
+      #071724 url("chrome-extension://__MSG_@@extension_id__/background.png")
+      center / cover no-repeat fixed !important;
+  }
 
-html[data-vivaldi-galaxia] > body {
-  min-height: 100vh;
-  background: transparent !important;
-}
+  body {
+    min-height: 100vh;
+    background: transparent !important;
+  }
 
-html[data-vivaldi-galaxia="home"] :is(.L3eUgb, .o3j99.c93Gbe, .uU7dJb, .fbar, footer) {
-  background-color: transparent !important;
-  color: #e8f0fa;
-}
+  :is(.L3eUgb, #sidenav, #gsr > nav[role="navigation"]) {
+    background-color: transparent !important;
+  }
 
-html[data-vivaldi-galaxia="home"] :is(.gb_A, .pHiOh, .uU7dJb) {
-  color: #e8f0fa !important;
-}
+  :is(.gb_A, .pHiOh) {
+    color: #e8f0fa !important;
+  }
 
-html[data-vivaldi-galaxia="home"] :is([role="contentinfo"], .c93Gbe, .uU7dJb, .fbar, [data-gx-chrome="footer"]) {
-  border-color: transparent !important;
-  background: transparent !important;
-  color: #e8f0fa;
-}
+  /* Hide the whole footer, including its height and keyboard focus targets. */
+  :is(footer, #fbar, [role="contentinfo"], .c93Gbe) {
+    display: none !important;
+  }
 
-html[data-vivaldi-galaxia="home"] :is([role="contentinfo"], .c93Gbe, .fbar, [data-gx-chrome="footer"]) a {
-  color: #e8f0fa !important;
-}
+  :is(.RNNXgb, .aajZCb),
+  form[action="/search"] .A8SBwf:has(textarea[name="q"]):not(:has(.RNNXgb)) {
+    background: var(--galaxia-glass) padding-box !important;
+    border-color: var(--galaxia-glass-edge) !important;
+    box-shadow: inset 0 1px 0 #ffffff17, 0 4px 14px #0612213d;
+  }
 
-html[data-vivaldi-galaxia="home"] :is(form[action="/search"], [role="search"]) :is(
-  input[type="submit"], .gNO89b, .RNmpXc, [aria-label="Режим ИИ"], [aria-label="AI Mode"]
-) {
-  background-color: var(--galaxia-glass) !important;
-  border: 1px solid var(--galaxia-glass-edge) !important;
-  border-radius: 999px;
-}
+  .RNNXgb:focus-within {
+    border-color: var(--galaxia-focus) !important;
+  }
 
-html[data-vivaldi-galaxia="home"] :is(form[action="/search"], [role="search"]) :is(
-  input[type="submit"], .gNO89b, .RNmpXc, [aria-label="Режим ИИ"], [aria-label="AI Mode"]
-):hover {
-  background-color: var(--galaxia-glass-hover) !important;
-}
+  :is(form[action="/search"], [role="search"]) :is(
+    input[type="submit"], .gNO89b, .RNmpXc, [aria-label="Режим ИИ"], [aria-label="AI Mode"]
+  ) {
+    background-color: var(--galaxia-glass) !important;
+    border: 1px solid var(--galaxia-glass-edge) !important;
+    border-radius: 999px;
+  }
 
-/* One static tint over the wallpaper keeps dense results readable. */
-html[data-vivaldi-galaxia="results"] {
-  --galaxia-results-tint: light-dark(#f4f8fcdf, #081625cc);
-}
-
-html[data-vivaldi-galaxia="results"] > body {
-  background: var(--galaxia-results-tint) !important;
-}
-
-html[data-vivaldi-galaxia="results"] :is(#main, #cnt, #rcnt, #center_col, #rhs, #bottomads, #footcnt) {
-  background-color: transparent !important;
-}
-
-html[data-vivaldi-galaxia="results"] :is(#searchform, #appbar, #top_nav, #hdtb, #fbar) {
-  background: transparent !important;
-}
-
-html[data-vivaldi-galaxia="results"] :is(#rso, #rhs, #result-stats, #footcnt) {
-  color: CanvasText;
-}
-
-/* Respect Google's light appearance as well as dark mode. */
-html[data-vivaldi-galaxia="results"]:has(head meta[name="color-scheme"][content="light"]) {
-  --galaxia-results-tint: #f4f8fcdf;
-}
-
-html[data-vivaldi-galaxia="results"]:has(head meta[name="color-scheme"][content="dark"]) {
-  --galaxia-results-tint: #081625cc;
-}
-
-/* Search field and suggestions. */
-html[data-vivaldi-galaxia] :is(.RNNXgb, .aajZCb, [data-gx-composer]),
-html[data-vivaldi-galaxia="home"] form[action="/search"] .A8SBwf:has(textarea[name="q"]):not(:has(.RNNXgb)) {
-  background: var(--galaxia-glass) !important;
-  border-color: var(--galaxia-glass-edge) !important;
-  /* Paint the edge over the page, letting the underlying wallpaper tint it. */
-  background-clip: padding-box !important;
-  box-shadow: inset 0 1px 0 #ffffff17, 0 4px 14px #0612213d;
-}
-
-html[data-vivaldi-galaxia] :is(.RNNXgb, [data-gx-composer]):focus-within {
-  border-color: var(--galaxia-focus) !important;
-}
-
-/* Filter chips, expandable result cards, and the AI follow-up form. */
-html[data-vivaldi-galaxia="results"] :is(
-  #hdtb [role="button"],
-  #search [role="button"].Vb2JAe,
-  #rhs a:has(> .Z5KjYd),
-  #center_col [role="region"] :is(.ULSxyf, .A8SBwf):has(textarea),
-  form:has(textarea:not([name="q"])),
-  [role="form"]:has(textarea:not([name="q"]))
-) {
-  background-color: var(--galaxia-glass) !important;
-  border-color: var(--galaxia-glass-edge) !important;
-}
-
-html[data-vivaldi-galaxia="results"] :is(
-  #hdtb [role="button"],
-  #search [role="button"].Vb2JAe,
-  #rhs a:has(> .Z5KjYd)
-):hover {
-  background-color: var(--galaxia-glass-hover) !important;
-}
-
-/* Avoid recoloring Google's global tokens. Their reuse in layout spacers creates stripes. */
-html[data-vivaldi-galaxia] :is(#sidenav, #gsr > nav[role="navigation"], [data-gx-chrome]),
-html[data-vivaldi-galaxia="results"] :is(#appbar, #top_nav, #hdtb, #hdtbSum),
-html[data-vivaldi-galaxia] [data-gx-chrome-before]::before,
-html[data-vivaldi-galaxia] [data-gx-chrome-after]::after,
-html[data-vivaldi-galaxia="results"] [data-gx-composer-wrap] {
-  background: transparent !important;
-  box-shadow: none !important;
-  border-color: transparent !important;
-}
-
-html[data-vivaldi-galaxia] [data-gx-chrome="rail"] :is(button, [role="button"], a):hover {
-  background-color: light-dark(#386ca21f, #a4d5ff21) !important;
-}
-
-html[data-vivaldi-galaxia="results"] #rhs {
-  --xhUGwc: var(--galaxia-glass);
-  --XKMDxc: var(--galaxia-glass);
-  --jwFC2e: var(--galaxia-glass-hover);
-}
-
-html[data-vivaldi-galaxia="results"] :is(.mNsIhb, .dG2XIf, #bres [role="button"], #rhs [role="button"].Vb2JAe) {
-  background-color: var(--galaxia-glass) !important;
-  border-color: var(--galaxia-glass-edge) !important;
-}
-
-/* The outer control owns the surface, even when Google nests a filled pill. */
-html[data-vivaldi-galaxia="results"] [data-gx-action] {
-  background: var(--galaxia-glass) !important;
-  border-radius: 999px !important;
-  border-color: transparent !important;
-  box-shadow: inset 0 0 0 1px var(--galaxia-glass-edge), inset 0 2px 0 #ffffff0a !important;
-}
-
-html[data-vivaldi-galaxia="results"] [data-gx-action] :is(div, span):not([role="img"]) {
-  background-color: transparent !important;
-  border-color: transparent !important;
-}
-
-html[data-vivaldi-galaxia="results"] [data-gx-action]:hover {
-  background: var(--galaxia-glass-hover) !important;
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--galaxia-focus) 53%, transparent) !important;
-}
-
-html[data-vivaldi-galaxia="results"] [data-gx-action]:focus-within {
-  outline: 2px solid var(--galaxia-focus) !important;
-  outline-offset: 2px;
-}
-
-/* Paint above the divider behind this translucent pill without hiding its label. */
-html[data-vivaldi-galaxia="results"] [data-gx-action="images"] {
-  position: relative;
-  isolation: isolate;
-}
-
-html[data-vivaldi-galaxia="results"] [data-gx-action="images"]::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  border-radius: inherit;
-  pointer-events: none;
-  background: light-dark(#e3ecf5, #122738) !important;
-  box-shadow: inherit;
-}
-
-html[data-vivaldi-galaxia="results"] [data-gx-action="images"]:hover::before {
-  background: light-dark(#dceaf7, #203b52) !important;
-}
-
-html[data-vivaldi-galaxia="results"] [data-gx-source] {
-  background-color: var(--galaxia-glass) !important;
-  border-color: var(--galaxia-glass-edge) !important;
-}
-
-/* Keep a fallback for overview layouts without a recognizable expand control. */
-html[data-vivaldi-galaxia="results"] [data-subtree="mfc"]:not(:has([data-gx-band])) :is(.RDmXvc, .ZFiwCf) {
-  background: linear-gradient(transparent, var(--galaxia-results-tint)) !important;
-}
-
-/* Only the background layer fades. The actual controls remain fully interactive. */
-html[data-vivaldi-galaxia="results"] [data-gx-band] {
-  isolation: isolate;
-}
-html[data-vivaldi-galaxia="results"] [data-gx-static] {
-  position: relative;
-}
-
-html[data-vivaldi-galaxia="results"] :is([data-gx-band], [data-gx-clear]),
-html[data-vivaldi-galaxia="results"] [data-gx-band]::after,
-html[data-vivaldi-galaxia="results"] [data-gx-clear]::before,
-html[data-vivaldi-galaxia="results"] [data-gx-clear]::after,
-html[data-vivaldi-galaxia="results"] [data-gx-fade-before]::before,
-html[data-vivaldi-galaxia="results"] [data-gx-fade-after]::after {
-  background: transparent !important;
-  box-shadow: none !important;
-}
-
-html[data-vivaldi-galaxia="results"] [data-gx-band]::before {
-  content: "" !important;
-  position: absolute !important;
-  inset: calc(var(--gx-offset) - 78px) 0 0 !important;
-  width: auto !important;
-  height: auto !important;
-  z-index: -1 !important;
-  pointer-events: none !important;
-  background:
-    linear-gradient(var(--galaxia-results-tint),var(--galaxia-results-tint)),
-    #071724 var(--galaxia-image) center / cover no-repeat fixed !important;
-  mask-image: linear-gradient(transparent, black 74px) !important;
+  :is(form[action="/search"], [role="search"]) :is(
+    input[type="submit"], .gNO89b, .RNmpXc, [aria-label="Режим ИИ"], [aria-label="AI Mode"]
+  ):hover {
+    background-color: var(--galaxia-glass-hover) !important;
+  }
 }
