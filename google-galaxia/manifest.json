@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "Galaxia для Google",
   "description": "Оформляет главную страницу Google и скрывает её нижнюю панель.",
-  "version": "1.4.2",
+  "version": "1.4.3",
   "content_scripts": [
     {
       "matches": [

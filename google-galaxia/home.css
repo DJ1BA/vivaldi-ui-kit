@@ -20,8 +20,11 @@
     background-color: transparent !important;
   }
 
-  [data-galaxia-rail] {
+  html body [data-galaxia-rail],
+  html body [data-galaxia-rail]::before,
+  html body [data-galaxia-rail]::after {
     background: transparent !important;
+    box-shadow: none !important;
   }
 
   /* Hide the settings control only while Google's sidebar is collapsed. */
@@ -31,11 +34,6 @@
     [data-galaxia-settings]
   ) {
     display: none !important;
-  }
-
-  [data-galaxia-rail-before]::before,
-  [data-galaxia-rail-after]::after {
-    background: transparent !important;
   }
 
   :is(.gb_A, .pHiOh) {

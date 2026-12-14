@@ -33,13 +33,7 @@
   }
 
   function updateRail(element, box = element.getBoundingClientRect()) {
-    const collapsed = isCollapsedRail(element, box);
-    element.toggleAttribute("data-galaxia-rail", collapsed);
-    for (const side of ["before", "after"]) {
-      // Only clear decorative layers on the rail, leaving control icons alone.
-      const content = collapsed && getComputedStyle(element, "::" + side).content;
-      element.toggleAttribute("data-galaxia-rail-" + side, content === '""');
-    }
+    element.toggleAttribute("data-galaxia-rail", isCollapsedRail(element, box));
   }
 
   const observed = new WeakSet();
@@ -91,6 +85,22 @@
     findRail();
     // Pick up markup inserted shortly after the initial render.
     setTimeout(findRail, 650);
+
+    // Hover can reveal a separate background layer without resizing the rail.
+    // Only rescan on pointer entry near the rail and batch related events.
+    let hoverFrame = 0;
+    let hoverTimer = 0;
+    document.addEventListener("pointerover", event => {
+      if (event.pointerType === "touch" || event.clientX > 105) return;
+      if (!hoverFrame) {
+        hoverFrame = requestAnimationFrame(() => {
+          hoverFrame = 0;
+          findRail();
+        });
+      }
+      clearTimeout(hoverTimer);
+      hoverTimer = setTimeout(findRail, 250);
+    }, {capture: true, passive: true});
   }
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", init, {once: true});
