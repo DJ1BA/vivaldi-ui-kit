@@ -26,8 +26,8 @@ html[data-vivaldi-galaxia="home"] :is(.gb_A, .pHiOh, .uU7dJb) {
 
 /* One static tint over the wallpaper keeps dense results readable. */
 html[data-vivaldi-galaxia="results"] {
-  --galaxia-results-tint: #081625cc;
-  --galaxia-glass: light-dark(#f2f7fbd9, #142638b3);
+  --galaxia-results-tint: light-dark(#f4f8fcdf, #081625cc);
+  --galaxia-glass: light-dark(#f2f7fbe8, #142c42c7);
   --galaxia-glass-hover: light-dark(#e2edf5ed, #223a51d9);
   --galaxia-glass-edge: light-dark(#2b4a6540, #e1ecff3b);
   --galaxia-focus: light-dark(#2b638d, #9ad0ff);
@@ -54,20 +54,14 @@ html[data-vivaldi-galaxia="results"]:has(head meta[name="color-scheme"][content=
   --galaxia-results-tint: #f4f8fcdf;
 }
 
-@media (prefers-color-scheme: light) {
-  html[data-vivaldi-galaxia="results"]:not(:has(head meta[name="color-scheme"][content="dark"])) {
-    --galaxia-results-tint: #f4f8fcdf;
-  }
+html[data-vivaldi-galaxia="results"]:has(head meta[name="color-scheme"][content="dark"]) {
+  --galaxia-results-tint: #081625cc;
 }
 
-/* Search field, suggestions and the top-level sidebar. */
-html[data-vivaldi-galaxia="results"] :is(.RNNXgb, .aajZCb),
-html[data-vivaldi-galaxia="results"] :is(#sidenav, #gsr > nav[role="navigation"]) {
+/* Search field and suggestions. */
+html[data-vivaldi-galaxia="results"] :is(.RNNXgb, .aajZCb) {
   background: var(--galaxia-glass) !important;
   border-color: var(--galaxia-glass-edge) !important;
-}
-
-html[data-vivaldi-galaxia="results"] :is(.RNNXgb, .aajZCb) {
   /* Paint the edge over the page, letting the underlying wallpaper tint it. */
   background-clip: padding-box !important;
   box-shadow: inset 0 1px 0 #ffffff17, 0 4px 14px #0612213d;
@@ -98,20 +92,87 @@ html[data-vivaldi-galaxia="results"] :is(
   background-color: var(--galaxia-glass-hover) !important;
 }
 
-/* Google's surface tokens also paint source cards, side rails and action chips. */
-html[data-vivaldi-galaxia="results"] :is(body, #cnt, #search, #rhs, #searchform) {
-  --xhUGwc: var(--galaxia-glass) !important;
-  --XKMDxc: var(--galaxia-glass) !important;
-  --jwFC2e: var(--galaxia-glass-hover) !important;
+/* Avoid recoloring Google's global tokens. Their reuse in layout spacers creates stripes. */
+html[data-vivaldi-galaxia] :is(#sidenav, #gsr > nav[role="navigation"], [data-gx-chrome]) {
+  background: transparent !important;
+  box-shadow: none !important;
+  border-color: transparent !important;
 }
 
-/* Match the collapsed overview fade to the page tint. */
-html[data-vivaldi-galaxia="results"] [data-subtree="mfc"] :is(.RDmXvc, .ZFiwCf) {
-  background: linear-gradient(transparent, var(--galaxia-results-tint)) !important;
+html[data-vivaldi-galaxia] [data-gx-chrome="rail"] :is(button, [role="button"], a):hover {
+  background-color: light-dark(#386ca21f, #a4d5ff21) !important;
 }
 
-/* Keep image placeholders neutral and match the button below the image grid. */
+html[data-vivaldi-galaxia="results"] :is([data-subtree="mfc"], #rhs) {
+  --xhUGwc: var(--galaxia-glass);
+  --XKMDxc: var(--galaxia-glass);
+  --jwFC2e: var(--galaxia-glass-hover);
+}
+
 html[data-vivaldi-galaxia="results"] :is(.mNsIhb, .dG2XIf, #bres [role="button"], #rhs [role="button"].Vb2JAe) {
   background-color: var(--galaxia-glass) !important;
   border-color: var(--galaxia-glass-edge) !important;
+}
+
+/* The outer control owns the surface, even when Google nests a filled pill. */
+html[data-vivaldi-galaxia="results"] [data-gx-action] {
+  background: var(--galaxia-glass) !important;
+  border-radius: 999px !important;
+  border-color: transparent !important;
+  box-shadow: inset 0 0 0 1px var(--galaxia-glass-edge), inset 0 2px 0 #ffffff0a !important;
+}
+
+html[data-vivaldi-galaxia="results"] [data-gx-action] :is(div, span):not([role="img"]) {
+  background-color: transparent !important;
+  border-color: transparent !important;
+}
+
+html[data-vivaldi-galaxia="results"] [data-gx-action]:hover {
+  background: var(--galaxia-glass-hover) !important;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--galaxia-focus) 53%, transparent) !important;
+}
+
+html[data-vivaldi-galaxia="results"] [data-gx-action]:focus-within {
+  outline: 2px solid var(--galaxia-focus) !important;
+  outline-offset: 2px;
+}
+
+html[data-vivaldi-galaxia="results"] [data-gx-source] {
+  background-color: var(--galaxia-glass) !important;
+  border-color: var(--galaxia-glass-edge) !important;
+}
+
+/* Keep a fallback for overview layouts without a recognizable expand control. */
+html[data-vivaldi-galaxia="results"] [data-subtree="mfc"]:not(:has([data-gx-band])) :is(.RDmXvc, .ZFiwCf) {
+  background: linear-gradient(transparent, var(--galaxia-results-tint)) !important;
+}
+
+/* Only the background layer fades. The actual controls remain fully interactive. */
+html[data-vivaldi-galaxia="results"] [data-gx-band] {
+  isolation: isolate;
+}
+html[data-vivaldi-galaxia="results"] [data-gx-static] {
+  position: relative;
+}
+
+html[data-vivaldi-galaxia="results"] :is([data-gx-band], [data-gx-clear]),
+html[data-vivaldi-galaxia="results"] [data-gx-band]::after,
+html[data-vivaldi-galaxia="results"] [data-gx-band] [data-gx-clear]::before,
+html[data-vivaldi-galaxia="results"] [data-gx-band] [data-gx-clear]::after {
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+html[data-vivaldi-galaxia="results"] [data-gx-band]::before {
+  content: "" !important;
+  position: absolute !important;
+  inset: calc(var(--gx-offset) - 78px) 0 0 !important;
+  width: auto !important;
+  height: auto !important;
+  z-index: -1 !important;
+  pointer-events: none !important;
+  background:
+    linear-gradient(var(--galaxia-results-tint),var(--galaxia-results-tint)),
+    #071724 var(--galaxia-image) center / cover no-repeat fixed !important;
+  mask-image: linear-gradient(transparent, black 74px) !important;
 }
