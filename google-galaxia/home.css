@@ -16,8 +16,17 @@
     background: transparent !important;
   }
 
-  :is(.L3eUgb, #sidenav, #gsr > nav[role="navigation"]) {
+  .L3eUgb {
     background-color: transparent !important;
+  }
+
+  [data-galaxia-rail] {
+    background: transparent !important;
+  }
+
+  [data-galaxia-rail-before]::before,
+  [data-galaxia-rail-after]::after {
+    background: transparent !important;
   }
 
   :is(.gb_A, .pHiOh) {
