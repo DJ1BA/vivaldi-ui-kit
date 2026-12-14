@@ -1,0 +1,5 @@
+/* Lower the Start Page search while preserving Vivaldi's horizontal centering.
+   At a 1395px-tall window, the added top space is approximately 321px. */
+#browser .sdwrapper.has-SpeedDial .SpeedDialView.SpeedDialView--HasSearch > .SpeedDialView-Head:not(:empty) {
+  margin-top: clamp(80px, 23vh, 480px) !important;
+}

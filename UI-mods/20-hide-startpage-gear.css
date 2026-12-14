@@ -1,0 +1,4 @@
+/* Hide only the Start Page Quick Settings gear in the upper-right corner. */
+.SpeedDialView-Settings-Button {
+  display: none !important;
+}

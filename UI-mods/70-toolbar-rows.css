@@ -1,0 +1,31 @@
+/* Eight 32px slots plus the toolbar's horizontal padding. Wrapping follows DOM order. */
+#browser.tabs-left {
+  --side-toolbar-slot: 32px;
+  --side-toolbar-row: calc(8 * var(--side-toolbar-slot));
+  --side-bar-min: calc(var(--side-toolbar-row) + max(calc(4 * var(--densityGap, 0px)), 2px));
+}
+
+/* Keep purposefully collapsed hover-expand layouts collapsible. */
+#browser.tabs-left #tabs-tabbar-container.left:not(.tabs-hover-expand) {
+  min-width: min(var(--side-bar-min), 60vw);
+}
+
+#browser.tabs-left:not(.toolbar-edit-mode) #tabs-tabbar-container.left .toolbar-tabbar-before .tabbar-nested-buttons {
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  align-self: flex-start;
+  gap: 0;
+  max-width: var(--side-toolbar-row);
+}
+
+#browser.tabs-left:not(.toolbar-edit-mode) #tabs-tabbar-container.left .toolbar-tabbar-before .tabbar-nested-buttons > .button-toolbar {
+  box-sizing: border-box;
+  flex: 0 0 var(--side-toolbar-slot);
+  min-width: 0;
+  margin-inline: 0;
+}
+
+#browser.tabs-left:not(.toolbar-edit-mode) #tabs-tabbar-container.left .toolbar-tabbar-before .tabbar-nested-buttons > .button-toolbar > button {
+  width: 100%;
+  min-width: 0;
+}

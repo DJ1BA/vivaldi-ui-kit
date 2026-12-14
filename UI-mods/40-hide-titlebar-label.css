@@ -1,0 +1,5 @@
+/* Hide the top-left menu button and window title in normal Vivaldi windows. */
+#browser.win:not(.is-settingspage):not(.popup) #titlebar > .vivaldi,
+#browser.win:not(.is-settingspage):not(.popup) #titlebar > #pagetitle {
+  display: none !important;
+}

@@ -1,0 +1,20 @@
+{
+  "manifest_version": 3,
+  "name": "Galaxia для главной Google",
+  "description": "Оформляет главную страницу Google локальным фоном.",
+  "version": "1.0.0",
+  "content_scripts": [
+    {
+      "matches": ["https://www.google.com/*"],
+      "css": ["home.css"],
+      "js": ["home.js"],
+      "run_at": "document_start"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["background.png"],
+      "matches": ["https://www.google.com/*"]
+    }
+  ]
+}

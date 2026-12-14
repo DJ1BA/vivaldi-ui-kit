@@ -1,0 +1,18 @@
+/* Vivaldi 8.3.4191.26: rounded tiles for the native vertical pinned-tab grid.
+   Native tab sizes, positions, wrapping and drag-and-drop remain in charge. */
+#browser.tabs-left #tabs-tabbar-container.horizontal-pinned-tabs #tabs-container .pinned-group .tab-position.is-pinned .tab {
+  border-radius: 8px !important;
+  background: rgba(255, 255, 255, 0.085) !important;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.045) !important;
+  transition: background-color 120ms ease, box-shadow 120ms ease;
+}
+
+#browser.tabs-left #tabs-tabbar-container.horizontal-pinned-tabs #tabs-container .pinned-group .tab-position.is-pinned:hover .tab {
+  background: rgba(255, 255, 255, 0.16) !important;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.09) !important;
+}
+
+#browser.tabs-left #tabs-tabbar-container.horizontal-pinned-tabs #tabs-container .pinned-group .tab-position.is-pinned .tab.active {
+  background: rgba(142, 185, 229, 0.23) !important;
+  box-shadow: inset 0 0 0 1px rgba(176, 209, 245, 0.22) !important;
+}

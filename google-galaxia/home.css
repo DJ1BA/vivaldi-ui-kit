@@ -1,0 +1,24 @@
+html[data-vivaldi-galaxia-home] {
+  min-height: 100%;
+  background: #071724 url("chrome-extension://__MSG_@@extension_id__/background.png") center / cover no-repeat fixed !important;
+}
+
+html[data-vivaldi-galaxia-home] > body {
+  min-height: 100vh;
+  background: transparent !important;
+}
+
+html[data-vivaldi-galaxia-home] :is(.L3eUgb, .o3j99.c93Gbe, .uU7dJb, .fbar, footer) {
+  background-color: transparent !important;
+  color: #e8f0fa;
+}
+
+html[data-vivaldi-galaxia-home] :is(.gb_A, .pHiOh, .uU7dJb) {
+  color: #e8f0fa !important;
+}
+
+@media (prefers-color-scheme: light) {
+  html[data-vivaldi-galaxia-home] .RNNXgb {
+    background-color: #f5f8fc;
+  }
+}

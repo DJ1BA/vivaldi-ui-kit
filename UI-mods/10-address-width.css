@@ -1,0 +1,4 @@
+/* Vivaldi 8.3.4191.26: keep the focused address field inside the left tab column. */
+#browser.tabs-left:not(.toolbar-edit-mode) #tabs-tabbar-container:not(.wide) .UrlBar-AddressField:focus-within {
+  min-width: 100% !important;
+}
