@@ -27,8 +27,8 @@ html[data-vivaldi-galaxia="home"] :is(.gb_A, .pHiOh, .uU7dJb) {
 /* One static tint over the wallpaper keeps dense results readable. */
 html[data-vivaldi-galaxia="results"] {
   --galaxia-results-tint: #081625cc;
-  --galaxia-glass: light-dark(#edf6fadd, #173651a6);
-  --galaxia-glass-hover: light-dark(#dcecf4ee, #25496bbd);
+  --galaxia-glass: light-dark(#f2f7fbd9, #142638b3);
+  --galaxia-glass-hover: light-dark(#e2edf5ed, #223a51d9);
   --galaxia-glass-edge: light-dark(#2b4a6540, #e1ecff3b);
   --galaxia-focus: light-dark(#2b638d, #9ad0ff);
 }
@@ -42,7 +42,7 @@ html[data-vivaldi-galaxia="results"] :is(#main, #cnt, #rcnt, #center_col, #rhs, 
 }
 
 html[data-vivaldi-galaxia="results"] :is(#searchform, #appbar, #top_nav, #hdtb, #fbar) {
-  background-color: var(--galaxia-glass) !important;
+  background: transparent !important;
 }
 
 html[data-vivaldi-galaxia="results"] :is(#rso, #rhs, #result-stats, #footcnt) {
@@ -96,4 +96,22 @@ html[data-vivaldi-galaxia="results"] :is(
   #rhs a:has(> .Z5KjYd)
 ):hover {
   background-color: var(--galaxia-glass-hover) !important;
+}
+
+/* Google's surface tokens also paint source cards, side rails and action chips. */
+html[data-vivaldi-galaxia="results"] :is(body, #cnt, #search, #rhs, #searchform) {
+  --xhUGwc: var(--galaxia-glass) !important;
+  --XKMDxc: var(--galaxia-glass) !important;
+  --jwFC2e: var(--galaxia-glass-hover) !important;
+}
+
+/* Match the collapsed overview fade to the page tint. */
+html[data-vivaldi-galaxia="results"] [data-subtree="mfc"] :is(.RDmXvc, .ZFiwCf) {
+  background: linear-gradient(transparent, var(--galaxia-results-tint)) !important;
+}
+
+/* Keep image placeholders neutral and match the button below the image grid. */
+html[data-vivaldi-galaxia="results"] :is(.mNsIhb, .dG2XIf, #bres [role="button"], #rhs [role="button"].Vb2JAe) {
+  background-color: var(--galaxia-glass) !important;
+  border-color: var(--galaxia-glass-edge) !important;
 }
