@@ -5,6 +5,26 @@
   // Google uses different wrappers for the collapsed rail across home variants.
   const railSelector = '#sidenav, nav, aside, [role="navigation"]';
   const excluded = 'button, a, [role="button"], dialog, [role="dialog"], [role="menu"], [popover]';
+  const settingsLabel = /^(settings|настройки)$/i;
+
+  function markSettings(rail) {
+    for (const control of rail.querySelectorAll('button, a, [role="button"], [tabindex]')) {
+      // Some variants put the label on the icon or in a separate tooltip.
+      const icon = control.querySelector('svg[aria-label], svg title, [data-tooltip]');
+      const labelIds = [control.getAttribute("aria-labelledby"), control.getAttribute("aria-describedby")];
+      const labels = [
+        control.textContent,
+        icon?.getAttribute("aria-label"),
+        icon?.getAttribute("data-tooltip"),
+        icon?.localName === "title" ? icon.textContent : null,
+        ...labelIds.flatMap(ids => (ids || "").split(/\s+/).filter(Boolean)
+          .map(id => document.getElementById(id)?.textContent))
+      ];
+      if (labels.some(label => label && settingsLabel.test(label.trim()))) {
+        control.setAttribute("data-galaxia-settings", "");
+      }
+    }
+  }
   function isCollapsedRail(element, box) {
     const height = document.documentElement.clientHeight;
     return box.left >= -2 && box.left <= 18 && box.top <= 30 &&
@@ -58,6 +78,7 @@
     for (const candidate of candidates) {
       const box = candidate.getBoundingClientRect();
       if (!isCollapsedRail(candidate, box)) continue;
+      markSettings(candidate);
       updateRail(candidate, box);
       if (!observed.has(candidate)) {
         observed.add(candidate);

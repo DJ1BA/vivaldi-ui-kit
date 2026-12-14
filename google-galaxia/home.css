@@ -24,6 +24,15 @@
     background: transparent !important;
   }
 
+  /* Hide the settings control only while Google's sidebar is collapsed. */
+  [data-galaxia-rail] :is(button, a, [role="button"], [tabindex]):is(
+    [aria-label="Настройки" i], [title="Настройки" i], [data-tooltip="Настройки" i], [data-tooltip-text="Настройки" i],
+    [aria-label="Settings" i], [title="Settings" i], [data-tooltip="Settings" i], [data-tooltip-text="Settings" i],
+    [data-galaxia-settings]
+  ) {
+    display: none !important;
+  }
+
   [data-galaxia-rail-before]::before,
   [data-galaxia-rail-after]::after {
     background: transparent !important;
