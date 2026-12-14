@@ -26,7 +26,11 @@ html[data-vivaldi-galaxia="home"] :is(.gb_A, .pHiOh, .uU7dJb) {
 
 /* One static tint over the wallpaper keeps dense results readable. */
 html[data-vivaldi-galaxia="results"] {
-  --galaxia-results-tint: #0a1623df;
+  --galaxia-results-tint: #081625cc;
+  --galaxia-glass: light-dark(#edf6fadd, #173651a6);
+  --galaxia-glass-hover: light-dark(#dcecf4ee, #25496bbd);
+  --galaxia-glass-edge: light-dark(#2b4a6540, #e1ecff3b);
+  --galaxia-focus: light-dark(#2b638d, #9ad0ff);
 }
 
 html[data-vivaldi-galaxia="results"] > body {
@@ -38,7 +42,7 @@ html[data-vivaldi-galaxia="results"] :is(#main, #cnt, #rcnt, #center_col, #rhs, 
 }
 
 html[data-vivaldi-galaxia="results"] :is(#searchform, #appbar, #top_nav, #hdtb, #fbar) {
-  background-color: color-mix(in srgb, Canvas 82%, #184771) !important;
+  background-color: var(--galaxia-glass) !important;
 }
 
 html[data-vivaldi-galaxia="results"] :is(#rso, #rhs, #result-stats, #footcnt) {
@@ -46,7 +50,6 @@ html[data-vivaldi-galaxia="results"] :is(#rso, #rhs, #result-stats, #footcnt) {
 }
 
 /* Respect Google's light appearance as well as dark mode. */
-html[data-vivaldi-galaxia="results"] > body:has(meta[name="color-scheme"][content="light"]),
 html[data-vivaldi-galaxia="results"]:has(head meta[name="color-scheme"][content="light"]) {
   --galaxia-results-tint: #f4f8fcdf;
 }
@@ -55,4 +58,42 @@ html[data-vivaldi-galaxia="results"]:has(head meta[name="color-scheme"][content=
   html[data-vivaldi-galaxia="results"]:not(:has(head meta[name="color-scheme"][content="dark"])) {
     --galaxia-results-tint: #f4f8fcdf;
   }
+}
+
+/* Search field, suggestions and the top-level sidebar. */
+html[data-vivaldi-galaxia="results"] :is(.RNNXgb, .aajZCb),
+html[data-vivaldi-galaxia="results"] :is(#sidenav, #gsr > nav[role="navigation"]) {
+  background: var(--galaxia-glass) !important;
+  border-color: var(--galaxia-glass-edge) !important;
+}
+
+html[data-vivaldi-galaxia="results"] :is(.RNNXgb, .aajZCb) {
+  /* Paint the edge over the page, letting the underlying wallpaper tint it. */
+  background-clip: padding-box !important;
+  box-shadow: inset 0 1px 0 #ffffff17, 0 4px 14px #0612213d;
+}
+
+html[data-vivaldi-galaxia="results"] .RNNXgb:focus-within {
+  border-color: var(--galaxia-focus) !important;
+}
+
+/* Filter chips, expandable result cards, and the AI follow-up form. */
+html[data-vivaldi-galaxia="results"] :is(
+  #hdtb [role="button"],
+  #search [role="button"].Vb2JAe,
+  #rhs a:has(> .Z5KjYd),
+  #center_col [role="region"] :is(.ULSxyf, .A8SBwf):has(textarea),
+  form:has(textarea:not([name="q"])),
+  [role="form"]:has(textarea:not([name="q"]))
+) {
+  background-color: var(--galaxia-glass) !important;
+  border-color: var(--galaxia-glass-edge) !important;
+}
+
+html[data-vivaldi-galaxia="results"] :is(
+  #hdtb [role="button"],
+  #search [role="button"].Vb2JAe,
+  #rhs a:has(> .Z5KjYd)
+):hover {
+  background-color: var(--galaxia-glass-hover) !important;
 }
